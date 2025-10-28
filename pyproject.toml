@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "vqa-studio"
+version = "0.1.0"
+description = "A starter skeleton for VQA-Studio: reusable VQA benchmark pipeline."
+authors = ["Bella + ChatGPT"]
+readme = "README.md"
+packages = [{ include = "vqa_studio" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+typer = {extras = ["all"], version = "^0.12.3"}
+pydantic = "^2.6.4"
+pillow = "^10.4.0"
+pyarrow = "^16.1.0"
+fsspec = "^2024.9.0"
+rich = "^13.7.1"
+
+[tool.poetry.scripts]
+vqa-studio = "vqa_studio.cli:app"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.2"
+black = "^24.8.0"
+ruff = "^0.6.9"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
